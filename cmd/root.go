@@ -117,6 +117,17 @@ func init() {
 	rootCmd.AddCommand(detectCmd)
 
 	klog.InitFlags(nil)
+
+	// Opt into the new klog behavior so that -stderrthreshold is honored even
+	// when -logtostderr=true (the default). Requires klog v2.140.0+.
+	// Ref: kubernetes/klog#212, kubernetes/klog#432
+	if err := flag.Set("legacy_stderr_threshold_behavior", "false"); err != nil {
+		klog.ErrorS(err, "failed to set legacy_stderr_threshold_behavior flag")
+	}
+	if err := flag.Set("stderrthreshold", "INFO"); err != nil {
+		klog.ErrorS(err, "failed to set stderrthreshold flag")
+	}
+
 	pflag.CommandLine.AddGoFlag(flag.CommandLine.Lookup("v"))
 }
 

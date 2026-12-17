@@ -81,7 +81,7 @@ jobs:
               -e CIRCLE_SHA1 \
               -e CIRCLE_BRANCH \
               -e CIRCLE_TAG \
-              goreleaser/goreleaser:v2.20.6 release --snapshot --skip=sign
+                            goreleaser/goreleaser:v2.20.6 release --snapshot --skip=sign
       - store_artifacts:
           path: dist
           destination: snapshot
@@ -114,7 +114,7 @@ jobs:
               -e CIRCLE_TAG \
               -e CIRCLE_SHA1 \
               -e GO111MODULE=on \
-              -e GITHUB_TOKEN \
+                            -e GITHUB_TOKEN \
               -e VAULT_ADDR \
               -e VAULT_TOKEN \
               goreleaser/goreleaser:v2.20.6 release

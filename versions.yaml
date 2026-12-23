@@ -401,37 +401,43 @@ deprecated-versions:
     kind: Certificate
     deprecated-in: v0.11.0
     removed-in: v0.11.0
-    replacement-api: cert-manager.io/v1alpha2
+    replacement-api: cert-manager.io/v1
+    replacement-available-in: v1.0.0
     component: cert-manager
   - version: certmanager.k8s.io/v1alpha1
     kind: Issuer
     deprecated-in: v0.11.0
     removed-in: v0.11.0
-    replacement-api: cert-manager.io/v1alpha2
+    replacement-api: cert-manager.io/v1
+    replacement-available-in: v1.0.0
     component: cert-manager
   - version: certmanager.k8s.io/v1alpha1
     kind: ClusterIssuer
     deprecated-in: v0.11.0
     removed-in: v0.11.0
-    replacement-api: cert-manager.io/v1alpha2
+    replacement-api: cert-manager.io/v1
+    replacement-available-in: v1.0.0
     component: cert-manager
   - version: certmanager.k8s.io/v1alpha1
     kind: CertificateRequest
     deprecated-in: v0.11.0
     removed-in: v0.11.0
-    replacement-api: cert-manager.io/v1alpha2
+    replacement-api: cert-manager.io/v1
+    replacement-available-in: v1.0.0
     component: cert-manager
   - version: certmanager.k8s.io/v1alpha1
     kind: Order
     deprecated-in: v0.11.0
     removed-in: v0.11.0
-    replacement-api: cert-manager.io/v1alpha2
+    replacement-api: acme.cert-manager.io/v1
+    replacement-available-in: v1.0.0
     component: cert-manager
   - version: certmanager.k8s.io/v1alpha1
     kind: Challenge
     deprecated-in: v0.11.0
     removed-in: v0.11.0
-    replacement-api: cert-manager.io/v1alpha2
+    replacement-api: acme.cert-manager.io/v1
+    replacement-available-in: v1.0.0
     component: cert-manager
   - version: cert-manager.io/v1alpha2
     kind: Certificate
@@ -543,27 +549,31 @@ deprecated-versions:
     component: cert-manager
   - version: flowcontrol.apiserver.k8s.io/v1beta2
     kind: FlowSchema
-    deprecated-in: v1.24.0
+    deprecated-in: v1.26.0
     removed-in: v1.29.0
-    replacement-api: flowcontrol.apiserver.k8s.io/v1beta3
+    replacement-api: flowcontrol.apiserver.k8s.io/v1
+    replacement-available-in: v1.29.0
     component: k8s
   - version: flowcontrol.apiserver.k8s.io/v1beta2
     kind: PriorityLevelConfiguration
-    deprecated-in: v1.24.0
+    deprecated-in: v1.26.0
     removed-in: v1.29.0
-    replacement-api: flowcontrol.apiserver.k8s.io/v1beta3
+    replacement-api: flowcontrol.apiserver.k8s.io/v1
+    replacement-available-in: v1.29.0
     component: k8s
   - version: flowcontrol.apiserver.k8s.io/v1beta1
     kind: PriorityLevelConfiguration
-    deprecated-in: v1.24.0
-    removed-in: v1.29.0
-    replacement-api: flowcontrol.apiserver.k8s.io/v1beta3
+    deprecated-in: v1.23.0
+    removed-in: v1.26.0
+    replacement-api: flowcontrol.apiserver.k8s.io/v1
+    replacement-available-in: v1.29.0
     component: k8s
   - version: flowcontrol.apiserver.k8s.io/v1beta1
     kind: FlowSchema
-    deprecated-in: v1.24.0
-    removed-in: v1.29.0
-    replacement-api: flowcontrol.apiserver.k8s.io/v1beta3
+    deprecated-in: v1.23.0
+    removed-in: v1.26.0
+    replacement-api: flowcontrol.apiserver.k8s.io/v1
+    replacement-available-in: v1.29.0
     component: k8s
   - version: audit.k8s.io/v1alpha1
     kind: Policy
@@ -621,55 +631,57 @@ deprecated-versions:
     component: k8s
   - version: flowcontrol.apiserver.k8s.io/v1beta3
     kind: FlowSchema
-    deprecated-in: v1.24.0
+    deprecated-in: v1.29.0
     removed-in: v1.32.0
     replacement-api: flowcontrol.apiserver.k8s.io/v1
+    replacement-available-in: v1.29.0
     component: k8s
   - version: flowcontrol.apiserver.k8s.io/v1beta3
     kind: PriorityLevelConfiguration
-    deprecated-in: v1.31.0
+    deprecated-in: v1.29.0
     removed-in: v1.32.0
     replacement-api: flowcontrol.apiserver.k8s.io/v1
+    replacement-available-in: v1.29.0
     component: k8s
   - version: admissionregistration.k8s.io/v1alpha1
     kind: ValidatingAdmissionPolicy
-    deprecated-in: v1.28.0
-    removed-in: v1.33.0
+    deprecated-in: v1.29.0
+    removed-in: v1.32.0
     replacement-api: admissionregistration.k8s.io/v1
     replacement-available-in: v1.30.0
     component: k8s
   - version: admissionregistration.k8s.io/v1alpha1
     kind: ValidatingAdmissionPolicyBinding
-    deprecated-in: v1.28.0
-    removed-in: v1.33.0
+    deprecated-in: v1.29.0
+    removed-in: v1.32.0
     replacement-api: admissionregistration.k8s.io/v1
     replacement-available-in: v1.30.0
     component: k8s
   - version: resource.k8s.io/v1beta1
     kind: ResourceSlice
-    deprecated-in: v1.33.0
-    removed-in: v1.36.0
+    deprecated-in: v1.35.0
+    removed-in: v1.38.0
     replacement-api: resource.k8s.io/v1beta2
     replacement-available-in: v1.33.0
     component: k8s
   - version: resource.k8s.io/v1beta1
     kind: ResourceClaim
-    deprecated-in: v1.33.0
-    removed-in: v1.36.0
+    deprecated-in: v1.35.0
+    removed-in: v1.38.0
     replacement-api: resource.k8s.io/v1beta2
     replacement-available-in: v1.33.0
     component: k8s
   - version: resource.k8s.io/v1beta1
     kind: DeviceClass
-    deprecated-in: v1.33.0
-    removed-in: v1.36.0
+    deprecated-in: v1.35.0
+    removed-in: v1.38.0
     replacement-api: resource.k8s.io/v1beta2
     replacement-available-in: v1.33.0
     component: k8s
   - version: resource.k8s.io/v1beta1
     kind: ResourceClaimTemplate
-    deprecated-in: v1.33.0
-    removed-in: v1.36.0
+    deprecated-in: v1.35.0
+    removed-in: v1.38.0
     replacement-api: resource.k8s.io/v1beta2
     replacement-available-in: v1.33.0
     component: k8s
@@ -704,7 +716,7 @@ deprecated-versions:
   - version: storage.k8s.io/v1beta1
     kind: VolumeAttributesClass
     deprecated-in: v1.34.0
-    removed-in: ""
+    removed-in: v1.37.0
     replacement-api: storage.k8s.io/v1
     replacement-available-in: v1.34.0
     component: k8s

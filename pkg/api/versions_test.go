@@ -32,6 +32,7 @@ import (
 	_ "embed"
 	"testing"
 
+	plutoversionsfile "github.com/fairwindsops/pluto/v5"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -730,6 +731,26 @@ func TestGetDefaultVersionList(t *testing.T) {
 	assert.NoError(t, err)
 	assert.NotNil(t, defaultVersions)
 	assert.NotNil(t, defaultTargetVersions)
+}
+
+// TestShippedVersions_replacementNotSuperseded reads the versions.yaml that ships with Pluto and
+// fails when a replacement-api has been removed as well while a newer replacement is known.
+func TestShippedVersions_replacementNotSuperseded(t *testing.T) {
+	versions, _, err := GetDefaultVersionList(plutoversionsfile.Content())
+	assert.NoError(t, err)
+
+	type versionKind struct{ version, kind string }
+	known := map[versionKind]Version{}
+	for _, v := range versions {
+		known[versionKind{v.Name, v.Kind}] = v
+	}
+	for _, v := range versions {
+		replacement, ok := known[versionKind{v.ReplacementAPI, v.Kind}]
+		if ok && replacement.RemovedIn != "" && replacement.ReplacementAPI != "" {
+			t.Errorf("%s %s is replaced by %s, which was removed in %s: use %s",
+				v.Name, v.Kind, v.ReplacementAPI, replacement.RemovedIn, replacement.ReplacementAPI)
+		}
+	}
 }
 
 func TestInstance_checkVersion(t *testing.T) {

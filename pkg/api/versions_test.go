@@ -34,6 +34,7 @@ import (
 
 	plutoversionsfile "github.com/fairwindsops/pluto/v5"
 	"github.com/stretchr/testify/assert"
+	"golang.org/x/mod/semver"
 )
 
 //go:embed test_data/versions.yaml
@@ -749,6 +750,20 @@ func TestShippedVersions_replacementNotSuperseded(t *testing.T) {
 		if ok && replacement.RemovedIn != "" && replacement.ReplacementAPI != "" {
 			t.Errorf("%s %s is replaced by %s, which was removed in %s: use %s",
 				v.Name, v.Kind, v.ReplacementAPI, replacement.RemovedIn, replacement.ReplacementAPI)
+		}
+	}
+}
+
+// TestShippedVersions_deprecatedNotAfterRemoved reads the versions.yaml that ships with Pluto and
+// fails when an API is listed as deprecated only after it was removed. Equal versions are allowed:
+// certmanager.k8s.io was replaced and removed in the same release.
+func TestShippedVersions_deprecatedNotAfterRemoved(t *testing.T) {
+	versions, _, err := GetDefaultVersionList(plutoversionsfile.Content())
+	assert.NoError(t, err)
+
+	for _, v := range versions {
+		if v.DeprecatedIn != "" && v.RemovedIn != "" && semver.Compare(v.DeprecatedIn, v.RemovedIn) > 0 {
+			t.Errorf("%s %s is deprecated in %s, after its removal in %s", v.Name, v.Kind, v.DeprecatedIn, v.RemovedIn)
 		}
 	}
 }

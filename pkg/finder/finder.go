@@ -85,10 +85,20 @@ func (dir *Dir) FindVersions() error {
 func (dir *Dir) listFiles() error {
 	var files []string
 
-	if _, err := os.Stat(dir.RootPath); os.IsNotExist(err) {
+	info, err := os.Stat(dir.RootPath)
+	if os.IsNotExist(err) {
 		return fmt.Errorf("specified path does not exist")
 	}
-	err := filepath.Walk(dir.RootPath, func(path string, info os.FileInfo, err error) error {
+	if err != nil {
+		return err
+	}
+
+	root := dir.RootPath
+	if info.IsDir() {
+		// filepath.Walk only follows a symbolic link if the path ends with a separator
+		root += string(os.PathSeparator)
+	}
+	err = filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
 		if !info.IsDir() {
 			files = append(files, path)
 		}

@@ -30,6 +30,7 @@ package finder
 
 import (
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/fairwindsops/pluto/v5/pkg/api"
@@ -239,6 +240,18 @@ func Test_checkForAPIVersion(t *testing.T) {
 				assert.EqualValues(t, tt.want, got)
 			}
 		})
+	}
+}
+
+func Test_checkForAPIVersionFilePath(t *testing.T) {
+	want, err := filepath.Abs(deploymentExtensionsV1Yaml)
+	assert.NoError(t, err)
+
+	for _, file := range []string{deploymentExtensionsV1Yaml, "./" + deploymentExtensionsV1Yaml, want} {
+		got, err := newMockFinder(testPath).CheckForAPIVersion(file)
+		assert.NoError(t, err)
+		assert.Len(t, got, 1)
+		assert.Equal(t, want, got[0].FilePath)
 	}
 }
 

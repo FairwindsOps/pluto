@@ -130,12 +130,10 @@ func (dir *Dir) CheckForAPIVersion(file string) ([]*api.Output, error) {
 		return nil, err
 	}
 
-	cwd, err := os.Getwd()
+	filePath, err := filepath.Abs(file)
 	if err != nil {
 		return nil, err
 	}
-
-	filePath := fmt.Sprintf("%s/%s", cwd, file)
 	for _, output := range outputs {
 		output.FilePath = filePath
 	}

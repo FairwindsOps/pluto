@@ -243,6 +243,26 @@ func Test_checkForAPIVersion(t *testing.T) {
 		})
 	}
 }
+func TestHelm_findVersionsHooks(t *testing.T) {
+	rel, err := marshalToRelease([]byte(`{
+		"name": "helmtest",
+		"namespace": "default",
+		"manifest": "apiVersion: v1\nkind: Service\nmetadata:\n  name: service",
+		"hooks": [{"manifest": "apiVersion: extensions/v1beta1\nkind: Deployment\nmetadata:\n  name: hook"}]
+	}`))
+	assert.NoError(t, err)
+
+	h := newMockHelm("")
+	h.Releases = []*Release{rel}
+	assert.NoError(t, h.findVersions())
+	if !assert.Len(t, h.Instance.Outputs, 1) {
+		return
+	}
+	assert.Equal(t, "helmtest/hook", h.Instance.Outputs[0].Name)
+	assert.Equal(t, "default", h.Instance.Outputs[0].Namespace)
+	assert.Equal(t, "extensions/v1beta1", h.Instance.Outputs[0].APIVersion.Name)
+}
+
 func TestHelm_getManifestsVersionThree(t *testing.T) {
 	tests := []struct {
 		name       string

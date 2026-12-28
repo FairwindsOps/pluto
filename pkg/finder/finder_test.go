@@ -30,6 +30,7 @@ package finder
 
 import (
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/fairwindsops/pluto/v5/pkg/api"
@@ -206,6 +207,18 @@ func TestDir_listFiles(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestDir_listFilesSymlink(t *testing.T) {
+	target, err := filepath.Abs(testPath)
+	assert.NoError(t, err)
+	link := filepath.Join(t.TempDir(), "link")
+	assert.NoError(t, os.Symlink(target, link))
+
+	dir := newMockFinder(link)
+	assert.NoError(t, dir.listFiles())
+	assert.Len(t, dir.FileList, len(testFiles))
+	assert.Contains(t, dir.FileList, filepath.Join(link, "other.txt"))
 }
 
 func Test_checkForAPIVersion(t *testing.T) {

@@ -55,10 +55,16 @@ type Helm struct {
 
 // Release represents a single helm release
 type Release struct {
-	Name      string `json:"name"`
-	Namespace string `json:"namespace"`
-	Chart     *Chart `json:"chart"`
-	Manifest  string `json:"manifest"`
+	Name      string  `json:"name"`
+	Namespace string  `json:"namespace"`
+	Chart     *Chart  `json:"chart"`
+	Manifest  string  `json:"manifest"`
+	Hooks     []*Hook `json:"hooks"`
+}
+
+// Hook represents a single hook of a Helm release. Helm does not include hooks in the release manifest
+type Hook struct {
+	Manifest string `json:"manifest"`
 }
 
 // Chart represents a single helm chart
@@ -153,6 +159,13 @@ func (h *Helm) findVersions() error {
 		outList, err := h.checkForAPIVersion([]byte(r.Manifest))
 		if err != nil {
 			return fmt.Errorf("error parsing r '%s/%s'\n   %w", r.Namespace, r.Name, err)
+		}
+		for _, hook := range r.Hooks {
+			hookList, err := h.checkForAPIVersion([]byte(hook.Manifest))
+			if err != nil {
+				return fmt.Errorf("error parsing hook of r '%s/%s'\n   %w", r.Namespace, r.Name, err)
+			}
+			outList = append(outList, hookList...)
 		}
 		for _, out := range outList {
 			out.Name = r.Name + "/" + out.Name
